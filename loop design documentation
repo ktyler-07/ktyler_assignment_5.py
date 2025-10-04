@@ -1,0 +1,32 @@
+echo "# ktyler_assignment_5.py" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/ktyler-07/ktyler_assignment_5.py.git
+git push -u origin main
+git commit -m "Challenge 1: Collatz sequence - while loop for unknown iterations" 
+git commit -m "Challenge 2: Prime checker - for loop for known range"
+git commit -m "Challenge 3: Multiplication grid - nested loops for 2D data"
+git add README.md + git commit -m "Add loop design documentation"
+This document outlines the design decisions and rationale behind the loop structures used in the three Python code challenges.
+1. Collatz Conjecture Sequence - The program takes a starting integer n and repeatedly applies a rule: n/2 (if n is even) or 3n+1 (if n is odd), stopping when n reaches 1.
+The while loop was mandatory because the number of steps required to reach 1 is unknown before the algorithm starts.
+The for loop is inappropriate, as it requires a fixed, predetermined count of iterations.
+The while loop runs, applies the Collatz rule, appends the updated number to the sequence, and increments the step count until n=1.
+Outputs The final sequence and step count are printed after the loop terminates.
+
+2. Prime Number Checker - The program checks if an integer n>1 is prime by testing every number from 2 up to n−1 for even division.
+The for loop was the most appropriate choice because the total number of iterations required is fixed and finite.
+Used with range(2, number_to_test) to iterate precisely through every possible divisor (a known, predetermined count).
+The for loop checks each potential divisor.
+If a divisor is found, the program prints the result, sets the is_prime flag to False, and uses break to exit the loop immediately for efficiency.
+If the loop finishes without hitting the break, the number is confirmed as prime.
+
+3. Multiplication Table Generator 
+The program prints a 10×10 multiplication grid, showing the product of row number × column number with consistent formatting.
+Nested for loops are required because the structure of the data is two-dimensional (a grid).
+A single for loop prints the column header numbers.
+The Outer Loop controls the row number and starts the line.
+The Inner Loop calculates and prints the 10 products using f-string formatting (f"{product:3}") for alignment.
+The outer loop finishes the line with a bare print().
